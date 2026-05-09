@@ -1,0 +1,18 @@
+# ── Base image ────────────────────────────────────────────────────────────────
+FROM python:3.11-bookworm
+
+# ── Python dependencies ───────────────────────────────────────────────────────
+COPY sentinel2/requirements.txt /app/requirements.txt
+RUN pip install --no-cache-dir -r /app/requirements.txt
+
+# ── Application ───────────────────────────────────────────────────────────────
+COPY sentinel2/process_ndvi.py  /app/process_shapefile.py
+COPY sentinel2/process_vi.py    /app/process_vi.py
+COPY sentinel2/audit_s2.py      /app/audit_vegetation_coverage.py
+COPY docker/entrypoint_vegetation.sh /app/entrypoint.sh
+
+RUN chmod +x /app/entrypoint.sh
+
+WORKDIR /app
+
+ENTRYPOINT ["/app/entrypoint.sh"]

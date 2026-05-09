@@ -1,0 +1,17 @@
+# ── Base image ────────────────────────────────────────────────────────────────
+FROM python:3.11-bookworm
+
+# ── Python dependencies ───────────────────────────────────────────────────────
+COPY sentinel1/requirements.txt /app/requirements.txt
+RUN pip install --no-cache-dir -r /app/requirements.txt
+
+# ── Application ───────────────────────────────────────────────────────────────
+COPY sentinel1/process_s1.py  /app/process_s1_gee.py
+COPY sentinel1/audit_s1.py    /app/audit_coverage.py
+COPY docker/entrypoint_radar.sh /app/entrypoint.sh
+
+RUN chmod +x /app/entrypoint.sh
+
+WORKDIR /app
+
+ENTRYPOINT ["/app/entrypoint.sh"]

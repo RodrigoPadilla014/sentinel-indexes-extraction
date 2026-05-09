@@ -1,0 +1,8 @@
+earthengine-api
+pandas
+geopandas
+fiona
+shapely
+pyarrow
+boto3
+psutil
